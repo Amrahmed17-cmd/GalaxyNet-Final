@@ -1,0 +1,31 @@
+seed: 42
+output_dir: outputs/cnn
+
+model:
+  input_shape: [224, 224, 3]
+  num_classes: 8
+  filters: [32, 64, 128, 256]
+  dense_units: 256
+  dropout_rate: 0.4
+  use_augmentation: true
+  l2_weight: 0.0001
+
+training:
+  epochs: 50
+  batch_size: 32
+  optimizer: adam
+  learning_rate: 0.001
+  loss: sparse_categorical_crossentropy
+  metrics:
+    - accuracy
+  verbose: 1
+
+callbacks:
+  monitor: val_loss
+  mode: min
+  checkpoint_filename: best_model.weights.h5
+  history_filename: history.csv
+  early_stopping_patience: 8
+  reduce_lr_factor: 0.5
+  reduce_lr_patience: 3
+  minimum_learning_rate: 0.000001

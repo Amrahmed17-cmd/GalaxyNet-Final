@@ -1,0 +1,18 @@
+{
+  "name": "galaxynet-webapp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GalaxyNet: 3D space-themed web app for the CNN and MobileNetV2 galaxy morphology classifiers",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm:dev -w server\" \"npm:dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

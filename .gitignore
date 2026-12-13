@@ -1,0 +1,16 @@
+# Dataset and cache (root level)
+/data/
+/cache/
+
+# Claude Code local settings
+.claude/
+
+# Node dependencies (any level)
+node_modules/
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

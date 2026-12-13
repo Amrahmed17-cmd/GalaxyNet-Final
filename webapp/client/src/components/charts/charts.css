@@ -1,0 +1,239 @@
+.chart {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  /* the chart sizes itself to its card; its SVG must never widen the card (phones) */
+  contain: inline-size;
+  --chart-surface: #0b0f1f;
+}
+.chart-plot {
+  position: relative;
+}
+.chart svg {
+  display: block;
+  overflow: visible;
+}
+.chart-tick {
+  fill: var(--text-2);
+  font: 500 11px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.chart-axis-title {
+  fill: var(--text-3);
+  font: 600 10px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.chart-ref-label {
+  fill: var(--text-2);
+  font: 500 10.5px/1 var(--font-mono);
+}
+.chart-cat {
+  fill: var(--text-2);
+  font: 500 12.5px/1 var(--font-sans);
+}
+.chart-cat.is-strong {
+  fill: var(--text);
+  font-weight: 700;
+}
+.chart-value {
+  fill: var(--text);
+  font: 600 11px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.cm-cell-text {
+  font: 600 10.5px/1 var(--font-mono);
+  pointer-events: none;
+}
+.cm-caption {
+  margin-top: 8px;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 10px;
+  color: var(--text-2);
+  font: 500 12px/1.2 var(--font-sans);
+}
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.chart-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--c);
+  flex: none;
+}
+.chart-key.is-line {
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+}
+.chart-key.is-ref {
+  width: 16px;
+  height: 0;
+  border-top: 1.5px dashed var(--c);
+  background: none;
+  border-radius: 0;
+}
+
+.chart-tooltip {
+  position: absolute;
+  z-index: 5;
+  min-width: 170px;
+  max-width: 240px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(8, 11, 24, 0.96);
+  border: 1px solid rgba(160, 180, 255, 0.18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  font-size: 12px;
+  color: var(--text);
+}
+.tt-title {
+  color: var(--text-2);
+  font: 600 11px/1.35 var(--font-mono);
+  margin-bottom: 6px;
+}
+.tt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.7;
+}
+.tt-row span {
+  flex: 1;
+  color: var(--text-2);
+}
+.tt-row b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ring gauge */
+.ring-gauge {
+  position: relative;
+  flex: none;
+}
+.ring-gauge svg {
+  display: block;
+  overflow: visible;
+}
+.ring-gauge-arc {
+  transition: stroke-dasharray 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ring-gauge-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.ring-gauge-text b {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.ring-gauge-text span {
+  color: var(--text-3);
+  font: 600 9.5px/1.3 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* segmented bar */
+.segbar {
+  display: flex;
+  gap: 2px;
+  height: 28px;
+  margin-bottom: 12px;
+}
+.segbar-part {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 4px;
+  min-width: 4px;
+  font: 600 12px/1 var(--font-mono);
+}
+
+/* per-class table */
+.class-table {
+  width: 100%;
+  font-size: 13px;
+}
+.ct-row {
+  display: grid;
+  grid-template-columns: minmax(130px, 1.5fr) repeat(var(--cols, 4), minmax(70px, 1fr));
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.ct-head {
+  color: var(--text-3);
+  font: 600 10px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ct-name {
+  color: var(--text);
+  font-weight: 500;
+}
+.ct-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ct-cell b {
+  font: 600 12px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  min-width: 38px;
+}
+.ct-meter {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  max-width: 70px;
+}
+.ct-meter::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--v) * 100%);
+  background: var(--c);
+  border-radius: 6px;
+}
+
+/* Narrow screens: the table scrolls sideways inside its card instead of widening the page. */
+.class-table {
+  contain: inline-size;
+  overflow-x: auto;
+}
+@media (max-width: 640px) {
+  .ct-meter {
+    display: none;
+  }
+  .ct-row {
+    grid-template-columns: minmax(104px, 1.4fr) repeat(var(--cols, 4), minmax(42px, 1fr));
+    gap: 8px;
+  }
+  .ct-cell b {
+    min-width: 0;
+  }
+}

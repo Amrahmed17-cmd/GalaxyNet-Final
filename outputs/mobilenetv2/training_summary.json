@@ -1,0 +1,28 @@
+{
+    "model_name": "galaxynet_mobilenetv2",
+    "epochs_requested": {
+        "head": 15,
+        "fine_tuning": 15
+    },
+    "epochs_completed": {
+        "head": 11,
+        "fine_tuning": 15
+    },
+    "monitor": "val_loss",
+    "best_epoch": 26,
+    "best_monitor_value": 0.8859691824160848,
+    "best_epoch_metrics": {
+        "stage": "fine_tuning",
+        "loss": 0.8916932853149581,
+        "accuracy": 0.65447659506252,
+        "val_loss": 0.8859691824160848,
+        "val_accuracy": 0.6578230201987817,
+        "lr": 1e-05
+    },
+    "test_metrics": {
+        "loss": 0.8892953991889954,
+        "accuracy": 0.6541951203872912
+    },
+    "checkpoint_path": "E:\\GalaxyNet\\outputs\\mobilenetv2\\checkpoints\\best_model.pt",
+    "history_path": "E:\\GalaxyNet\\outputs\\mobilenetv2\\history.csv"
+}

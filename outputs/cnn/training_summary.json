@@ -1,0 +1,21 @@
+{
+    "model_name": "galaxynet_custom_cnn",
+    "epochs_requested": 20,
+    "epochs_completed": 20,
+    "monitor": "val_loss",
+    "best_epoch": 20,
+    "best_monitor_value": 0.6162086867032505,
+    "best_epoch_metrics": {
+        "loss": 0.7051822111254207,
+        "accuracy": 0.7481464411670408,
+        "val_loss": 0.6162086867032505,
+        "val_accuracy": 0.7796569413273485,
+        "lr": 0.001
+    },
+    "test_metrics": {
+        "loss": 0.6225771867100683,
+        "accuracy": 0.776313680228271
+    },
+    "checkpoint_path": "E:\\GalaxyNet\\outputs\\cnn\\checkpoints\\best_model.pt",
+    "history_path": "E:\\GalaxyNet\\outputs\\cnn\\history.csv"
+}
